@@ -1,0 +1,7 @@
+pyspark==3.5.0
+numpy
+pandas
+scikit-learn
+sentence-transformers
+qdrant-client
+jupyter
