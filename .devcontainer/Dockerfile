@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y \
     wget \
     curl \
     git \
+    unzip \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
