@@ -1,3 +1,4 @@
 /data/
 *-pipeline.md
 movie-recommendation-system*.md
+__pycache__/
