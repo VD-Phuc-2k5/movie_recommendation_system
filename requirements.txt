@@ -1,7 +1,9 @@
 pyspark==3.5.0
-numpy
-pandas
-scikit-learn
-sentence-transformers
-qdrant-client
-jupyter
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+sentence-transformers==3.0.1
+qdrant-client==1.11.0
+pyarrow==17.0.0
+fastparquet==2024.5.0
+jupyter==1.1.0
