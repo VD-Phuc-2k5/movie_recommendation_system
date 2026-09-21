@@ -35,6 +35,13 @@ ENV PATH=$PATH:$SPARK_HOME/bin
 
 # Cài Python packages
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+
+RUN pip install --upgrade pip
+
+RUN pip install --no-cache-dir --default-timeout=2000 --retries 20 \
+    torch --index-url https://download.pytorch.org/whl/cu121
+
+RUN pip install --no-cache-dir --default-timeout=2000 --retries 20 \
+    -r requirements.txt
 
 WORKDIR /workspace
