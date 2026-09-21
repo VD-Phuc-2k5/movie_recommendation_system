@@ -55,7 +55,7 @@ class SplitPipeline:
 def main() -> None:
     SplitPipeline(
         splitter=TimeBasedSplitter(),
-        writer=ParquetWriter(Path("data/processed")),
+        writer=ParquetWriter(Path("data/split")),
         input_path=Path("data/processed/ratings.parquet"),
     ).run()
 
