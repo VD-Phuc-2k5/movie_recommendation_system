@@ -35,6 +35,7 @@ class RecommendPipeline:
         recs = self.model.recommend(test_users, k=self.k, exclude_seen=True)
 
         out_df = self._to_dataframe(recs)
+
         self.out_path.parent.mkdir(parents=True, exist_ok=True)
         out_df.to_parquet(self.out_path, index=False)
 
@@ -48,19 +49,3 @@ class RecommendPipeline:
             for rank, mid in enumerate(items, start=1)
         ]
         return pd.DataFrame(rows)
-
-
-def main() -> None:
-    from src.models.random_baseline import RandomRecommender
-
-    RecommendPipeline(
-        model=RandomRecommender(seed=42),
-        train_path=Path("data/split/train.parquet"),
-        test_path=Path("data/split/test.parquet"),
-        out_path=Path("data/artifacts/recs_random_k10.parquet"),
-        k=10,
-    ).run()
-
-
-if __name__ == "__main__":
-    main()
